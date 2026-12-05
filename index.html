@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K.U | منصة الخدمات المتكاملة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
+header{padding:22px 18px;background:#0d2039;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:30px;font-weight:bold;color:#e8bd56}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:bold}
+.lang{background:#e8bd56;color:#071426}
+.hero{text-align:center;padding:55px 18px 40px;background:linear-gradient(140deg,#102e50,#071426)}
+.hero h1{font-size:38px;color:#e8bd56;margin:8px}
+.hero p{line-height:1.9;color:#d5dfeb}
+.main-btn{background:#e8bd56;color:#071426;margin-top:12px}
+h2{text-align:center;color:#e8bd56;margin:35px 0 20px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;padding:15px;max-width:850px;margin:auto}
+.card{background:#102641;border:1px solid #294363;border-radius:15px;padding:20px 12px;text-align:center}
+.card .emoji{font-size:34px}
+.card h3{font-size:17px}
+.card p{font-size:13px;color:#c4d0df;line-height:1.7}
+.order{background:#e8bd56;color:#071426}
+.payments{text-align:center;padding:25px 15px;line-height:2.2}
+.payments span{display:inline-block;background:#102641;padding:9px 15px;margin:5px;border-radius:9px}
+.contact{text-align:center;padding:30px 15px;background:#102641}
+.contact a{display:inline-block;background:#25a65a;color:white;text-decoration:none;padding:14px 22px;border-radius:10px;margin-top:10px}
+footer{text-align:center;color:#9cabc0;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">K.U</div>
+<button class="lang" onclick="changeLang()">English</button>
+</header>
+
+<section class="hero">
+<h1 id="welcome">مرحباً بك في K.U</h1>
+<p id="intro">منصتك الرقمية المتكاملة للخدمات والشحن والطلبات<br>كل خدماتك في مكان واحد.</p>
+<button class="main-btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" id="start">ابدأ الآن</button>
+</section>
+
+<h2 id="serviceTitle">خدماتنا</h2>
+<section class="services" id="services">
+<div class="card">
+<div class="emoji">🎮</div>
+<h3 id="s1">شحن الألعاب</h3>
+<p id="d1">شحن جواهر وأرصدة الألعاب</p>
+<button class="order" onclick="order('شحن الألعاب')" id="b1">اطلب الآن</button>
+</div>
+<div class="card">
+<div class="emoji">📱</div>
+<h3 id="s2">الخدمات الرقمية</h3>
+<p id="d2">خدمات إلكترونية متنوعة</p>
+<button class="order" onclick="order('الخدمات الرقمية')" id="b2">اطلب الآن</button>
+</div>
+<div class="card">
+<div class="emoji">💳</div>
+<h3 id="s3">خدمات الدفع</h3>
+<p id="d3">خدمات الدفع والتحويل</p>
+<button class="order" onclick="order('خدمات الدفع')" id="b3">اطلب الآن</button>
+</div>
+<div class="card">
+<div class="emoji">🛍️</div>
+<h3 id="s4">التسوق</h3>
+<p id="d4">طلبات ومنتجات متنوعة</p>
+<button class="order" onclick="order('التسوق')" id="b4">اطلب الآن</button>
+</div>
+</section>
+
+<h2 id="paymentTitle">طرق الدفع</h2>
+<div class="payments">
+<span>بنكك</span>
+<span>أوكاش</span>
+<span>ماي كاش</span>
+</div>
+
+<section class="contact" id="contact">
+<h2 id="contactTitle">تواصل معنا</h2>
+<p id="contactText">نحن هنا لمساعدتك والإجابة عن استفساراتك.</p>
+<a href="https://wa.me/249927909053" id="whatsapp">تواصل عبر واتساب</a>
+</section>
+
+<footer>© 2026 K.U Platform - جميع الحقوق محفوظة</footer>
+
+<script>
+let english=false;
+function changeLang(){
+ english=!english;
+ document.documentElement.lang=english?'en':'ar';
+ document.documentElement.dir=english?'ltr':'rtl';
+ const words={
+ welcome:['مرحباً بك في K.U','Welcome to K.U'],
+ intro:['منصتك الرقمية المتكاملة للخدمات والشحن والطلبات<br>كل خدماتك في مكان واحد.','Your digital platform for services, gaming and orders.<br>All your services in one place.'],
+ start:['ابدأ الآن','Get Started'],
+ serviceTitle:['خدماتنا','Our Services'],
+ s1:['شحن الألعاب','Game Top-ups'],
+ d1:['شحن جواهر وأرصدة الألعاب','Game credits and gems'],
+ s2:['الخدمات الرقمية','Digital Services'],
+ d2:['خدمات إلكترونية متنوعة','Various digital services'],
+ s3:['خدمات الدفع','Payment Services'],
+ d3:['خدمات الدفع والتحويل','Payment and transfer services'],
+ s4:['التسوق','Shopping'],
+ d4:['طلبات ومنتجات متنوعة','Products and orders'],
+ paymentTitle:['طرق الدفع','Payment Methods'],
+ contactTitle:['تواصل معنا','Contact Us'],
+ contactText:['نحن هنا لمساعدتك والإجابة عن استفساراتك.','We are here to help you.'],
+ whatsapp:['تواصل عبر واتساب','Contact on WhatsApp']
+ };
+ for(let id in words) document.getElementById(id).innerHTML=words[id][english?1:0];
+ for(let i=1;i<=4;i++) document.getElementById('b'+i).innerText=english?'Order Now':'اطلب الآن';
+ document.querySelector('.lang').innerText=english?'العربية':'English';
+}
+function order(service){
+ const message='مرحباً K.U، أريد الاستفسار عن خدمة: '+service;
+ window.open('https://wa.me/249927909053?text='+encodeURIComponent(message),'_blank');
+}
+</script>
+</body>
+</html>
